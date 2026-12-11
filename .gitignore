@@ -1,0 +1,31 @@
+# Môi trường và gói cài
+node_modules/
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+# Dự án video, media, thành phẩm (không bao giờ đẩy lên)
+video-projects/
+renders/
+input/
+output/
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Kho âm thanh tải riêng theo giấy phép của nơi phát hành
+models/sfx/qua-hd/
+models/bgm/
+models/*.onnx
+
+# Bí mật và cài đặt máy riêng
+.env
+.env.*
+!.env.example
+**/settings.local.json
+
+# Draft thử của cutcli
+cutcli/test-drafts/
+cutcli/test-media/

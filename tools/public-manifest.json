@@ -1,0 +1,138 @@
+{
+  "_note": "Danh sách cho phép: chỉ những gì ghi ở đây mới được chép từ folder riêng sang repo công khai. Thêm dự án mới vào folder riêng thì nó KHÔNG tự sang đây.",
+  "source_root": "D:/Project",
+  "copy": [
+    {
+      "from": "VIDEO/herk-edit-kit/.claude/skills",
+      "to": ".claude/skills",
+      "exclude": ["mini-talk/**"]
+    },
+    {
+      "from": "VIDEO/.claude/skills/humanizer",
+      "to": ".claude/skills/humanizer"
+    },
+    {
+      "from": "VIDEO/herk-edit-kit/scripts",
+      "to": "scripts",
+      "exclude": [
+        "build_journal_base.py",
+        "build_journal_cards.py",
+        "create_journal_sample.py",
+        "create_ver2_samples.py",
+        "generate_journal_subtitles.py",
+        "generate_kallaway_assets.py",
+        "generate_kallaway_subtitles.py",
+        "generate_ver2_complete_assets.py",
+        "render_journal_final_video.py",
+        "render_kallaway_final.py",
+        "render_phong_nhi_v2_quahd.py",
+        "render_ver2_final.py",
+        "render_ver2_master.py"
+      ]
+    },
+    {
+      "from": "VIDEO/ironman-whiteboard-skill/scripts",
+      "to": "scripts/stumble-check",
+      "only": ["detect_stumbles.py", "transcribe.py", "pipeline_common.py"]
+    },
+    { "from": "VIDEO/herk-edit-kit/docs", "to": "docs", "exclude": ["EXPORT-SCOPE.md"] },
+    { "from": "VIDEO/herk-edit-kit/style-library", "to": "style-library", "exclude": ["03-obsidian-glass/**"] },
+    { "from": "VIDEO/herk-edit-kit/style-templates", "to": "style-templates" },
+    { "from": "VIDEO/herk-edit-kit/tests", "to": "tests" },
+    { "from": "VIDEO/herk-edit-kit/licenses", "to": "licenses" },
+    { "from": "VIDEO/herk-edit-kit/examples/editing", "to": "examples/editing" },
+    { "from": "VIDEO/herk-edit-kit/examples/starter", "to": "examples/starter" },
+    { "from": "VIDEO/herk-edit-kit/examples/short-form", "to": "examples/short-form" },
+    { "from": "VIDEO/herk-edit-kit/models/sfx", "to": "models/sfx", "exclude": ["qua-hd/**"] },
+    {
+      "from": "VIDEO/tools/whisperx",
+      "to": "whisperx-align",
+      "only": ["align-transcript.py", "compare-alignment.py", "energy-window.py", "install.ps1", "install.sh"]
+    },
+    {
+      "from": "VIDEO/tools/cutcli",
+      "to": "cutcli",
+      "only": ["package.json", "package-lock.json", "smoke-test.sh", "install-test-draft.py"]
+    },
+    {
+      "from": "VIDEO/phong-cach-video",
+      "to": "docs/phong-cach-video",
+      "only": [
+        "README.md",
+        "01-kallaway-tech-creator/README.md",
+        "02-vox-journal-explainer/README.md",
+        "03-natural-clean-ver2/README.md",
+        "04-viet-duc-creative-hooks/README.md"
+      ]
+    }
+  ],
+  "files": {
+    "VIDEO/herk-edit-kit/README.md": "docs/herk-edit-kit-README.md",
+    "VIDEO/herk-edit-kit/LICENSE": "licenses/HERK-EDIT-KIT-LICENSE",
+    "VIDEO/herk-edit-kit/THIRD_PARTY_NOTICES.md": "licenses/HERK-EDIT-KIT-THIRD_PARTY_NOTICES.md",
+    "VIDEO/herk-edit-kit/MOTION_PHILOSOPHY.md": "MOTION_PHILOSOPHY.md",
+    "VIDEO/herk-edit-kit/CLAUDE.md": "CLAUDE.md",
+    "VIDEO/herk-edit-kit/AGENTS.md": "AGENTS.md",
+    "VIDEO/herk-edit-kit/package.json": "package.json",
+    "VIDEO/herk-edit-kit/package-lock.json": "package-lock.json",
+    "VIDEO/herk-edit-kit/skills-lock.json": "skills-lock.json",
+    "VIDEO/herk-edit-kit/requirements-core.txt": "requirements-core.txt",
+    "VIDEO/herk-edit-kit/.env.example": ".env.example",
+    "VIDEO/docs/shotcraft-the-cong-thuc-shot.md": "docs/shotcraft-the-cong-thuc-shot.md"
+  },
+  "post": [
+    "node scripts/style-library/build-registry.mjs",
+    "node scripts/sync-codex-skills.mjs"
+  ],
+  "always_exclude": ["**/__pycache__/**", "**/*.pyc", "**/node_modules/**", "**/.env", "**/.env.*", "**/*.bak*", "**/settings.local.json"],
+
+  "replace": [
+    { "regex": "\\|[^\\n]*\\| `mini-talk` \\|\\r?\\n", "with": "" },
+    { "regex": "Exception: `mini-talk` videos[^\\n]*\\r?\\n", "with": "" },
+    { "find": "**Phong Nhi** (talking-head full màn hình, ảnh bật lên khi cần)", "with": "**Talking-head full màn hình** (ảnh bật lên khi cần)" },
+    { "find": "**Mini-talk anh Duy**", "with": "**Mini-talk**" },
+    { "regex": "\\| \\*\\*Huỳnh Nhung / động lực\\*\\*[^\\n]*\\n", "with": "" },
+    { "regex": "(?s)## 5\\. Đã đóng gói \\(11/12/2026\\)\\n\\n.*?\\n\\n## 6\\.", "with": "## 5." },
+    { "find": "D:\\Project\\VIDEO\\.claude\\skills\\rea-video\\SKILL.md", "with": ".claude/skills/rea-video/SKILL.md" },
+    { "find": "../tools/whisperx/", "with": "whisperx-align/" },
+    { "find": "../phong-cach-video/", "with": "docs/phong-cach-video/" },
+    { "find": "../docs/shotcraft-the-cong-thuc-shot.md", "with": "docs/shotcraft-the-cong-thuc-shot.md" },
+    { "find": "../../herk-edit-kit/style-library/", "with": "../../../style-library/" },
+    { "find": "../ironman-whiteboard-skill/scripts/detect_stumbles.py", "with": "scripts/stumble-check/detect_stumbles.py" },
+    { "find": "ironman-whiteboard-skill/scripts/detect_stumbles.py", "with": "scripts/stumble-check/detect_stumbles.py" },
+    { "find": "Path(\"D:/Project/VIDEO\").resolve()", "with": "Path(__file__).resolve().parents[1]" },
+    { "find": "\"herk-edit-kit/.venv/", "with": "\".venv/" },
+    { "regex": "(?s)\\*\\*Làm chung với đồng nghiệp qua Google Drive\\*\\*.*?chưa tự lấy ảnh từ Drive\\.\\n\\n", "with": "" },
+    { "find": " (Duy Thật · Cuộc Đời Thứ 2; ", "with": " (" },
+    { "find": "mini-talk, anh-duy, ", "with": "mini-talk, " },
+    { "find": "trên dự án `01-video-1-phong-nhi`", "with": "trên một dự án thật" },
+    { "regex": "[A-Za-z]:[\\\\/]+Project[\\\\/]+VIDEO[\\\\/]+", "with": "" },
+    { "regex": "[A-Za-z]:[\\\\/]+Project[\\\\/]+duy-mini-talk[\\\\/]+", "with": "" },
+    { "regex": "\\(Phong Nhi video 4: ([^)]*)\\)", "with": "(ví dụ thật: $1)" },
+    { "find": "built after Ironman video 2", "with": "built after an earlier project" },
+    { "find": "Kho hình Video Anh Duy", "with": "Kho hình dự án" },
+    { "find": "Video anh Duy", "with": "Video talking-head" },
+    { "find": "video anh Duy", "with": "video talking-head" },
+    { "find": "Khung anh Duy", "with": "Khung người nói" },
+    { "find": "khung anh Duy", "with": "khung người nói" },
+    { "find": "tiếng anh Duy", "with": "tiếng người nói" },
+    { "find": "anh Duy's frame", "with": "the speaker frame" },
+    { "find": "Anh Duy", "with": "Người nói" },
+    { "find": "anh Duy", "with": "người nói" },
+    { "find": "\"DUY THẬT\"", "with": "\"TÊN KÊNH\"" },
+    { "find": "\"CUỘC ĐỜI THỨ 2\"", "with": "\"TÊN CHUỖI\"" }
+  ],
+
+  "check": {
+    "blocked_extensions": [".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v", ".heic", ".psd", ".zip"],
+    "max_file_mb": 50,
+    "patterns": [
+      { "name": "tên khách / dự án", "regex": "(?i)phong[ _-]?nhi|huỳnh nhung|huynh[ _-]?nhung|anh duy|duy thật|duythat|cuộc đời thứ 2|người thường chơi ba môn|long[ _-]?biet[ _-]?on|hạt giống biết ơn" },
+      { "name": "đường dẫn máy riêng", "regex": "(?i)[a-z]:[\\\\/]+(project|users)[\\\\/]|PHONGNHI|phongnhi247" },
+      { "name": "email", "regex": "[A-Za-z0-9._%+-]+@(gmail|yahoo|outlook|hotmail)\\.com" },
+      { "name": "Google Drive ID", "regex": "(?<![A-Za-z0-9_-])1(?=[A-Za-z0-9_-]*[A-Z])(?=[A-Za-z0-9_-]*[a-z])[A-Za-z0-9_-]{27,43}(?![A-Za-z0-9_-])", "skip": ["package-lock.json", "**/*.lock", "skills-lock.json"] },
+      { "name": "khoá API", "regex": "(?i)(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|ghp_[A-Za-z0-9]{30,})" }
+    ],
+    "skip_paths": [".git/**", "tools/**", "node_modules/**"]
+  }
+}

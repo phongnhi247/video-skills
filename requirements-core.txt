@@ -1,0 +1,11 @@
+# Gói Python cho bộ lõi cắt và dựng (môi trường .venv ở thư mục gốc).
+# Phiên bản ghim theo máy đã chạy ổn ngày 11/12/2026. whisperX cài riêng (xem whisperx-align/install.ps1).
+faster-whisper==1.2.1
+ctranslate2==4.8.4
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+onnxruntime==1.31.1
+soundfile==0.14.0
+pillow==13.0.0
+requests==2.34.2
+auto-editor==29.3.1
